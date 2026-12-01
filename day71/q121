@@ -1,0 +1,23 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char name[100];
+    int age;
+
+    if (fgets(name, sizeof(name), stdin) == NULL) return 0;
+    name[strcspn(name, "\r\n")] = '\0';
+    scanf("%d", &age);
+
+    FILE *fp = fopen("info.txt", "w");
+    if (fp == NULL) {
+        printf("Error opening file.\n");
+        return 1;
+    }
+
+    fprintf(fp, "Name: %s\nAge: %d\n", name, age);
+    fclose(fp);
+
+    printf("Data successfully saved.\n");
+    return 0;
+}
