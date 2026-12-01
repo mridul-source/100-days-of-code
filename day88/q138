@@ -1,0 +1,19 @@
+#include <stdio.h>
+
+enum Level {
+    LOW,
+    MEDIUM,
+    HIGH,
+    CRITICAL,
+    LEVEL_COUNT
+};
+
+int main() {
+    const char *names[] = { "LOW", "MEDIUM", "HIGH", "CRITICAL" };
+
+    for (int i = LOW; i < LEVEL_COUNT; i++) {
+        printf("%s = %d\n", names[i], i);
+    }
+
+    return 0;
+}
