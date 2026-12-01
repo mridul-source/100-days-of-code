@@ -1,0 +1,32 @@
+#include <stdio.h>
+#include <string.h>
+
+enum Gender {
+    MALE,
+    FEMALE,
+    OTHER
+};
+
+struct Person {
+    char name[100];
+    enum Gender gender;
+};
+
+int main() {
+    struct Person p;
+    int g;
+
+    scanf("%99s %d", p.name, &g);
+    p.gender = (enum Gender)g;
+
+    const char *genderStr;
+    switch (p.gender) {
+        case MALE:   genderStr = "Male"; break;
+        case FEMALE: genderStr = "Female"; break;
+        case OTHER:  genderStr = "Other"; break;
+        default:     genderStr = "Unknown"; break;
+    }
+
+    printf("Name: %s, Gender: %s\n", p.name, genderStr);
+    return 0;
+}
