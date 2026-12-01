@@ -1,0 +1,26 @@
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main() {
+    char str[1005];
+    fgets(str, sizeof(str), stdin);
+    str[strcspn(str, "\r\n")] = '\0';
+
+    int makeUpper = 1;
+    for (int i = 0; str[i] != '\0'; i++) {
+        if (isalpha((unsigned char)str[i])) {
+            if (makeUpper) {
+                str[i] = (char)toupper((unsigned char)str[i]);
+                makeUpper = 0;
+            } else {
+                str[i] = (char)tolower((unsigned char)str[i]);
+            }
+        } else if (str[i] == '.' || str[i] == '!' || str[i] == '?') {
+            makeUpper = 1;
+        }
+    }
+
+    printf("%s\n", str);
+    return 0;
+}
