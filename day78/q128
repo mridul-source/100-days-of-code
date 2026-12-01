@@ -1,0 +1,30 @@
+#include <stdio.h>
+
+int main() {
+    char filename[256];
+    scanf("%255s", filename);
+
+    FILE *fp = fopen(filename, "r");
+    if (fp == NULL) {
+        printf("Error opening file.\n");
+        return 1;
+    }
+
+    int ch;
+    long vowels = 0, consonants = 0;
+
+    while ((ch = fgetc(fp)) != EOF) {
+        if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')) {
+            char lower = (ch >= 'A' && ch <= 'Z') ? (char)(ch + 32) : (char)ch;
+            if (lower == 'a' || lower == 'e' || lower == 'i' || lower == 'o' || lower == 'u') {
+                vowels++;
+            } else {
+                consonants++;
+            }
+        }
+    }
+
+    fclose(fp);
+    printf("Vowels: %ld, Consonants: %ld\n", vowels, consonants);
+    return 0;
+}
