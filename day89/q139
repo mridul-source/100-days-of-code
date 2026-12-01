@@ -1,0 +1,19 @@
+#include <stdio.h>
+
+enum Priority {
+    P_LOW = 1,
+    P_MED = 5,
+    P_HIGH = 10
+};
+
+int main() {
+    enum Priority p1 = P_LOW;
+    enum Priority p2 = P_MED;
+    enum Priority p3 = P_HIGH;
+
+    printf("P_LOW stores integer: %d\n", p1);
+    printf("P_MED stores integer: %d\n", p2);
+    printf("P_HIGH stores integer: %d\n", p3);
+
+    return 0;
+}
