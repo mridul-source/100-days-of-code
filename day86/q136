@@ -1,0 +1,31 @@
+#include <stdio.h>
+
+enum Menu {
+    ADD = 1,
+    SUBTRACT,
+    MULTIPLY
+};
+
+int main() {
+    int choice, a, b;
+    scanf("%d %d %d", &choice, &a, &b);
+
+    enum Menu op = (enum Menu)choice;
+
+    switch (op) {
+        case ADD:
+            printf("%d\n", a + b);
+            break;
+        case SUBTRACT:
+            printf("%d\n", a - b);
+            break;
+        case MULTIPLY:
+            printf("%d\n", a * b);
+            break;
+        default:
+            printf("Invalid choice\n");
+            break;
+    }
+
+    return 0;
+}
